@@ -20,7 +20,7 @@ wss.on('connection', (ws) => {
   ws.on('message', (raw) => {
     const t = Date.now();
     if (t - ws.win > 1000) { ws.win = t; ws.msgs = 0; }
-    if (++ws.msgs > 40) return; // защита от спама
+    if (++ws.msgs > 120) return; // защита от спама
     let m; try { m = JSON.parse(raw.toString()); } catch (e) { return; }
     if (!m || typeof m.k !== 'string' || !m.d || typeof m.d !== 'object') return;
     if (!['pos', 'chat', 'shot', 'hit', 'kill', 'jump'].includes(m.k)) return;
